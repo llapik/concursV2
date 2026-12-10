@@ -1,7 +1,11 @@
 import { useState } from 'react';
 
+const hostname = window.location.hostname;
+const pagesEndpoint = hostname === 'llapik.github.io'
+  ? 'https://concursv2.alex74s00.workers.dev/api/feedback'
+  : '';
 const endpoint = import.meta.env.VITE_FEEDBACK_URL ||
-  (window.location.hostname.endsWith('.github.io') ? '' : '/api/feedback');
+  (hostname.endsWith('.github.io') ? pagesEndpoint : '/api/feedback');
 
 export default function Feedback({ completed }) {
   const [status, setStatus] = useState('idle');
