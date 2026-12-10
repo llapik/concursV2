@@ -26,3 +26,22 @@ npm run preview  # предпросмотр собранной версии
 ```
 
 Деплой на GitHub Pages происходит автоматически при пуше в `main` (см. `../.github/workflows/deploy.yml`).
+
+## Сбор отзывов
+
+Вкладка «Обратная связь» собирает роль, формат использования, оценку понятности, комментарий и видимое участнику число зачтённых заданий. Каждый ответ сохраняется в SQLite. Для разработки запустите из каталога `app` в двух терминалах:
+
+```sh
+python3 server/feedback.py serve
+npm run dev
+```
+
+База по умолчанию находится в `app/server/data/feedback.sqlite3`. Путь можно задать через `FEEDBACK_DB`. Для выгрузки администратор запускает на сервере `python3 server/feedback.py export > отзывы.csv` с тем же путём к базе. Сохраняйте выгрузки вне публичного сайта.
+
+Для GitHub Pages разместите WSGI-приложение `server.feedback:application` на HTTPS-хостинге с постоянным диском и Python 3. Задайте переменную репозитория `VITE_FEEDBACK_URL` равной полному адресу `https://ваш-хост/api/feedback` и пересоберите сайт. По умолчанию API разрешает чтение ответа со страницы `https://llapik.github.io`; при смене домена задайте `FEEDBACK_ORIGIN`. До подключения API вкладка на GitHub Pages показывает статус приёма. Данные экспортируются только с сервера. Строка в CSV означает один ответ, число зачётов передаётся из браузера участника.
+
+### Бесплатный хостинг сайта и анкеты
+
+[Развернуть в Cloudflare Workers](https://deploy.workers.cloudflare.com/?url=https://github.com/llapik/concursV2). Используйте Workers Free и D1 Free. Сервис собирает приложение по корневому `wrangler.jsonc` и создаёт привязку базы `DB`. Сайт и API работают на одном адресе Workers. Старую ссылку GitHub Pages можно подключить к той же базе через `VITE_FEEDBACK_URL=https://имя-воркера.ваш-поддомен.workers.dev/api/feedback`.
+
+В кабинете Cloudflare откройте созданную D1 → Console. После первого ответа таблицу можно проверить запросом `SELECT COUNT(*) AS responses FROM feedback`. Для выгрузки выберите поля `created_utc,role,activity,clarity,completed,comment` из таблицы `feedback`. Публичный API принимает ответы, доступ к таблице есть у владельца аккаунта. Одна строка — одна анкета.

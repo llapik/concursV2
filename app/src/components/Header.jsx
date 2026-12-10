@@ -175,6 +175,7 @@ export default function Header({ lab }) {
           />
           <NavButton label="ИИ-стенд · демо" badge="ИИ" badgeBg="var(--cyan)" badgeColor="var(--on-accent)" active={lab.isDemo} onClick={lab.go.demo} />
           <NavButton label="Паспорт ЭОР" badge="i" badgeBg="var(--line-3)" badgeColor="var(--ink)" active={lab.isAbout} onClick={lab.go.about} />
+          <NavButton label="Обратная связь" badge="✎" badgeBg="var(--line-3)" badgeColor="var(--ink)" active={lab.isFeedback} onClick={() => lab.setTab('feedback')} />
         </nav>
       </div>
     </header>

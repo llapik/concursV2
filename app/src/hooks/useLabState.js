@@ -239,6 +239,7 @@ export function useLabState() {
     isL2: state.tab === 'l2',
     isL3: state.tab === 'l3',
     isDemo: state.tab === 'demo',
+    isFeedback: state.tab === 'feedback',
     isAbout: state.tab === 'about',
     setTab: (t) => { setState({ tab: t }); window.scrollTo(0, 0); },
     go: {

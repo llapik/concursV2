@@ -177,6 +177,13 @@ export default function Level3({ lab }) {
           ← Назад к шагу 2
         </button>
         <button
+          className="lab-outline-btn lab-outline-btn--ink"
+          style={{ background: 'var(--panel)', color: 'var(--ink)', border: '1px solid var(--line-2)', borderRadius: 8, padding: '12px 18px', cursor: 'pointer' }}
+          onClick={() => lab.setTab('feedback')}
+        >
+          Оставить отзыв
+        </button>
+        <button
           onClick={lab.go.map}
           className="lab-primary-btn"
           style={{

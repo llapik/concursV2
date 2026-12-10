@@ -1,4 +1,5 @@
 import { useLabState } from './hooks/useLabState';
+import Feedback from './components/Feedback';
 import Header from './components/Header';
 import MapSection from './components/MapSection';
 import Level1 from './components/Level1';
@@ -37,6 +38,7 @@ export default function App() {
         {lab.isL3 && <Level3 lab={lab} />}
         {lab.isDemo && <AiStand lab={lab} />}
         {lab.isAbout && <Passport />}
+        {lab.isFeedback && <Feedback completed={lab.doneCount} />}
       </main>
 
       <Toast toast={lab.toast} />

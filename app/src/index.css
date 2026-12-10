@@ -223,3 +223,11 @@ button {
   background: var(--panel-2);
 }
 
+
+.lab-feedback { max-width: 640px; margin: 40px auto; }
+.lab-feedback form { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 4vw, 28px); }
+.lab-feedback fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.lab-feedback label { display: grid; gap: 8px; margin: 20px 0; font-weight: 600; }
+.lab-feedback select, .lab-feedback textarea { width: 100%; background: var(--field); color: var(--ink); font: inherit; border: 1px solid var(--line-2); border-radius: 8px; padding: 12px; }
+.lab-feedback textarea { resize: vertical; }
+.lab-feedback button { background: var(--accent); color: var(--on-accent); font-weight: 700; border: 0; border-radius: 8px; padding: 12px 20px; min-height: 44px; cursor: pointer; }
