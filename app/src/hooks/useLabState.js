@@ -10,7 +10,6 @@ import {
   CLEAN,
   DEFAULT_ROI,
   DIFFS,
-  PROMPTS,
   QUESTIONS,
   ROI_FIELDS,
   STORAGE_KEY,
@@ -36,40 +35,38 @@ const INITIAL_STATE = {
   reflection: '',
   fs: 1,
   theme: 'dark',
-  typed: '',
+  extraDone: {},
   toast: '',
   hintOn: false,
 };
 
 const BUG_IDS = ['noRole', 'noDeadline', 'noReject', 'noBudget', 'manualReentry'];
 
+function readState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved) return INITIAL_STATE;
+    return {
+      ...INITIAL_STATE,
+      done: saved.done || {},
+      extraDone: saved.extraDone || {},
+      reflection: saved.reflection || '',
+      checked: saved.checked || {},
+      chosen: saved.chosen || {},
+      fs: saved.fs || 1,
+      theme: saved.theme || 'dark',
+    };
+  } catch {
+    return INITIAL_STATE;
+  }
+}
+
 export function useLabState() {
-  const [state, setStateRaw] = useState(INITIAL_STATE);
+  const [state, setStateRaw] = useState(readState);
   const toastTimer = useRef(null);
 
   const setState = useCallback((patch) => {
     setStateRaw((prev) => ({ ...prev, ...(typeof patch === 'function' ? patch(prev) : patch) }));
-  }, []);
-
-  // Load saved progress once on mount.
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const s = JSON.parse(raw);
-        setState({
-          done: s.done || {},
-          reflection: s.reflection || '',
-          checked: s.checked || {},
-          chosen: s.chosen || {},
-          fs: s.fs || 1,
-          theme: s.theme || 'dark',
-        });
-      }
-    } catch {
-      /* ignore malformed/unavailable storage */
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Persist whenever the saved-progress fields change.
@@ -79,6 +76,7 @@ export function useLabState() {
         STORAGE_KEY,
         JSON.stringify({
           done: state.done,
+          extraDone: state.extraDone,
           reflection: state.reflection,
           checked: state.checked,
           chosen: state.chosen,
@@ -89,35 +87,16 @@ export function useLabState() {
     } catch {
       /* ignore unavailable storage */
     }
-  }, [state.done, state.reflection, state.checked, state.chosen, state.fs, state.theme]);
+  }, [state.done, state.extraDone, state.reflection, state.checked, state.chosen, state.fs, state.theme]);
 
-  // Hero "typed query" loop.
-  useEffect(() => {
-    const typer = { ti: 0, ci: 0, erasing: false, hold: 0 };
-    const timer = setInterval(() => {
-      const full = PROMPTS[typer.ti % PROMPTS.length];
-      if (!typer.erasing) {
-        typer.ci += 1;
-        if (typer.ci >= full.length) {
-          typer.erasing = true;
-          typer.hold = 14;
-        }
-      } else if (typer.hold > 0) {
-        typer.hold -= 1;
-        return;
-      } else {
-        typer.ci -= 2;
-        if (typer.ci <= 0) {
-          typer.ci = 0;
-          typer.erasing = false;
-          typer.ti += 1;
-        }
-      }
-      setState({ typed: PROMPTS[typer.ti % PROMPTS.length].slice(0, Math.max(0, typer.ci)) });
-    }, 70);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  function navigate(tab, target) {
+    setState({ tab });
+    requestAnimationFrame(() => {
+      const section = target && document.getElementById(target);
+      if (section) section.scrollIntoView();
+      else window.scrollTo(0, 0);
+    });
+  }
 
   const mark = useCallback(
     (id) => {
@@ -227,11 +206,13 @@ export function useLabState() {
 
   return {
     theme: state.theme,
-    themeLabel: state.theme === 'dark' ? 'Тёмная' : 'Светлая',
-    themeDotShadow: state.theme === 'dark' ? '-4px 0 0 0 var(--panel)' : '0 0 0 0 transparent',
     toggleTheme: () => setState((prev) => ({ theme: prev.theme === 'dark' ? 'light' : 'dark' })),
 
-    typed: state.typed,
+    tab: state.tab,
+    extraDone: state.extraDone,
+    completeExtra: (id) => setState(prev => ({
+      extraDone: { ...prev.extraDone, [id]: true },
+    })),
     toast: state.toast,
 
     isMap: state.tab === 'map',
@@ -241,26 +222,22 @@ export function useLabState() {
     isDemo: state.tab === 'demo',
     isFeedback: state.tab === 'feedback',
     isAbout: state.tab === 'about',
-    setTab: (t) => { setState({ tab: t }); window.scrollTo(0, 0); },
+    setTab: navigate,
     go: {
-      map: () => setState({ tab: 'map' }),
-      l1: () => setState({ tab: 'l1' }),
-      l2: () => setState({ tab: 'l2' }),
-      l3: () => setState({ tab: 'l3' }),
-      demo: () => setState({ tab: 'demo' }),
-      about: () => setState({ tab: 'about' }),
+      map: () => navigate('map'),
+      l1: () => navigate('l1'),
+      l2: () => navigate('l2'),
+      l3: () => navigate('l3'),
+      demo: () => navigate('demo'),
     },
 
     doneCount,
     pct: Math.round((doneCount / 6) * 100) + '%',
 
     tiles: TILE_META.map((t) => ({
-      code: t.code,
-      title: t.title,
-      desc: t.desc,
-      stamp: state.done[t.id] ? 'выполнено ✓' : 'не пройдено',
-      stampColor: state.done[t.id] ? 'var(--ok)' : 'var(--dim)',
-      go: () => setState({ tab: t.tab }),
+      ...t,
+      done: !!state.done[t.id],
+      go: () => navigate(t.tab, t.id),
     })),
 
     cards: CARDS.map((c, i) => ({

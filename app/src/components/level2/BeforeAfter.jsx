@@ -24,7 +24,7 @@ export default function BeforeAfter({ lab }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
         <div style={{ background: 'var(--mock-bg)', border: '1px solid var(--mock-line)', borderRadius: 10, padding: 22, color: 'var(--mock-ink)' }}>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: '0.12em', color: 'var(--mock-dim)', marginBottom: 8 }}>
             ДО — ВРУЧНУЮ
@@ -62,7 +62,7 @@ export default function BeforeAfter({ lab }) {
         </div>
       </div>
 
-      <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+      <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 12 }}>
         {lab.diffs.map((d, i) => (
           <div key={i} style={{ borderTop: '2px solid var(--accent)', paddingTop: 10 }}>
             <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>{d.title}</div>

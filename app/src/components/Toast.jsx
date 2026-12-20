@@ -7,6 +7,8 @@ export default function Toast({ toast }) {
         position: 'fixed',
         left: '50%',
         bottom: 26,
+          width: 'min(90%, 440px)',
+          pointerEvents: 'none',
         transform: 'translateX(-50%)',
         zIndex: 60,
         background: 'var(--panel)',

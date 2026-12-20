@@ -1,3 +1,4 @@
+import { ExtraLinks } from './Workshops';
 import BugHunt from './level2/BugHunt';
 import RoiCalculator from './level2/RoiCalculator';
 import CodeFixer from './level2/CodeFixer';
@@ -44,12 +45,13 @@ export default function Level2({ lab }) {
 
       <BugHunt lab={lab} />
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 20, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 20, marginBottom: 20 }}>
         <RoiCalculator lab={lab} />
         <CodeFixer lab={lab} />
       </div>
 
       <BeforeAfter lab={lab} />
+      <ExtraLinks lab={lab} />
 
       <div style={{ marginTop: 30, display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <button

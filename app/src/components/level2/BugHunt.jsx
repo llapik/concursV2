@@ -10,7 +10,7 @@ const STEPS = [
 
 export default function BugHunt({ lab }) {
   return (
-    <div style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, overflow: 'hidden', marginBottom: 20 }}>
+    <div id="bugs" style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, overflow: 'hidden', marginBottom: 20 }}>
       <div
         style={{
           padding: '20px 22px',
@@ -30,7 +30,7 @@ export default function BugHunt({ lab }) {
         </div>
         <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--accent-text)', whiteSpace: 'nowrap' }}>Найдено {lab.foundCount} из 5</div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
         <div style={{ padding: 24, borderRight: '1px solid var(--line)' }}>
           <div
             style={{

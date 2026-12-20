@@ -36,11 +36,11 @@ export default function Level3({ lab }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
-        <div style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 20 }}>
+        <div id="prompt" style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
           <div style={{ fontSize: 16, fontWeight: 800, marginBottom: 4 }}>Шаг А. Нажми на нужные требования</div>
           <div style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-3)', marginBottom: 14 }}>
-            Выбрано {lab.chosenCount} из 8. Жёлтая кнопка = требование добавлено. Нажми ещё раз, чтобы убрать.
+            Выбрано {lab.chosenCount} из 8. Выбранные требования подсвечены. Нажми ещё раз, чтобы убрать.
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {lab.chips.map((ch, i) => (
@@ -88,7 +88,7 @@ export default function Level3({ lab }) {
           <div style={{ marginTop: 12, fontSize: 14, fontWeight: 600, lineHeight: 1.55, color: lab.verdictColor, textWrap: 'pretty' }}>{lab.verdict}</div>
         </div>
 
-        <div style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
+        <div id="checklist" style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
             <div>
               <div style={{ fontSize: 16, fontWeight: 800, marginBottom: 4 }}>Шаг В. Проверь результат по чек-листу приёмки</div>

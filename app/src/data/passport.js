@@ -20,6 +20,7 @@ export const PASSPORT = [
 
 export const COMPONENTS = [
   ['React, React DOM', 'MIT', 'интерфейс'],
+  ['Lucide React', 'ISC', 'иконки'],
   ['Vite', 'MIT', 'сборка'],
   ['Manrope', 'SIL OFL 1.1', 'основной шрифт'],
   ['IBM Plex Mono', 'SIL OFL 1.1', 'моноширинный шрифт'],

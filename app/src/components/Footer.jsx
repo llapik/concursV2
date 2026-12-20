@@ -38,7 +38,7 @@ export default function Footer({ lab }) {
           margin: '0 auto',
           padding: '32px 24px 44px',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
           gap: 28,
         }}
       >

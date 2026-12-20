@@ -8,7 +8,7 @@ function Rows({ rows, cols }) {
   return (
     <div style={{ display: 'grid', gap: 0 }}>
       {rows.map((r, i) => (
-        <div key={i} style={{ display: 'grid', gridTemplateColumns: cols, gap: 14, padding: '10px 0', borderBottom: '1px solid var(--line-3)', fontSize: 14, lineHeight: 1.5 }}>
+        <div className="passport-row" key={i} style={{ display: 'grid', gridTemplateColumns: cols, gap: 14, padding: '10px 0', borderBottom: '1px solid var(--line-3)', fontSize: 14, lineHeight: 1.5 }}>
           {r.map((c, j) => (
             <div key={j} style={{ color: j === 0 ? 'var(--ink-3)' : 'var(--ink)', fontWeight: j === 0 ? 600 : 400 }}>{c}</div>
           ))}
@@ -31,15 +31,15 @@ export default function Passport() {
 
       <div style={card}>
         <h3 style={h3}>Паспорт (метаданные)</h3>
-        <Rows rows={rows} cols="minmax(150px, 1fr) minmax(0, 3fr)" />
+        <Rows rows={rows} cols="minmax(min(100%, 150px), 1fr) minmax(0, 3fr)" />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 20 }}>
         <div style={card}>
           <h3 style={h3}>Студенту: как проходить</h3>
           <div style={{ fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             Пройди три шага по порядку: теория → практика → проект. В каждом задании есть блок «Что делать» и кнопка возврата — сломать ничего нельзя.
-            Результат виден сразу: знак «✓» или «✕» и пояснение. Счётчик «Выполнено N из 6» — вверху страницы. Хочешь увидеть, как ошибается ИИ, —
+            Результат виден сразу: знак «✓» или «✕» и пояснение. Вверху страницы виден прогресс по шести основным заданиям. Два дополнительных практикума отмечаются отдельно. Хочешь увидеть, как ошибается ИИ, —
             открой вкладку «ИИ-стенд».
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function Passport() {
 
       <div style={card}>
         <h3 style={h3}>Сторонние компоненты и лицензии</h3>
-        <Rows rows={COMPONENTS} cols="minmax(150px, 1.5fr) minmax(100px, 1fr) minmax(0, 2fr)" />
+        <Rows rows={COMPONENTS} cols="minmax(150px, 1.5fr) minmax(min(100%, 100px), 1fr) minmax(0, 2fr)" />
       </div>
     </section>
   );

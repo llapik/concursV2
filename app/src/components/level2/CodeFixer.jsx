@@ -1,6 +1,6 @@
 export default function CodeFixer({ lab }) {
   return (
-    <div style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
+    <div id="code" style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
       <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: 'var(--dim)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
         Задание 2.3
       </div>
@@ -29,7 +29,7 @@ export default function CodeFixer({ lab }) {
           4. Передать дату в саму виртуальную таблицу:{' '}
           <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>.Остатки(&КонецПериода, )</span>
           <br />
-          Затем нажми жёлтую кнопку «Проверить».
+          Затем нажми «Проверить мой запрос».
         </div>
       </div>
       <textarea

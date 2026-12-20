@@ -8,6 +8,7 @@ import Level3 from './components/Level3';
 import AiStand from './components/AiStand';
 import Passport from './components/Passport';
 import Toast from './components/Toast';
+import Workshops from './components/Workshops';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -15,15 +16,13 @@ export default function App() {
 
   return (
     <div
+      className="lab"
       data-theme={lab.theme}
       style={{
         minHeight: '100vh',
-        background: 'var(--bg)',
+        backgroundColor: 'var(--bg)',
         color: 'var(--ink)',
-        transition: 'background 0.25s ease, color 0.25s ease',
-        backgroundImage:
-          'linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px)',
-        backgroundSize: '48px 48px',
+        transition: 'background-color 0.25s ease, color 0.25s ease',
         fontFamily: 'Manrope, Helvetica, sans-serif',
         paddingBottom: 0,
         zoom: lab.zoom,
@@ -31,7 +30,8 @@ export default function App() {
     >
       <Header lab={lab} />
 
-      <main style={{ maxWidth: 1180, margin: '0 auto', padding: '0 24px' }}>
+      <main className="wrap">
+        {['extra', 'stock', 'routing'].includes(lab.tab) && <Workshops key={lab.tab} lab={lab} />}
         {lab.isMap && <MapSection lab={lab} />}
         {lab.isL1 && <Level1 lab={lab} />}
         {lab.isL2 && <Level2 lab={lab} />}

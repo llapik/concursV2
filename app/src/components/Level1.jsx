@@ -37,12 +37,21 @@ export default function Level1({ lab }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 14 }}>
         {lab.cards.map((c, i) => (
           <div
             key={i}
             onClick={c.toggle}
             className="lab-card"
+            role="button"
+            tabIndex={0}
+            aria-expanded={c.open}
+            onKeyDown={event => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                c.toggle();
+              }
+            }}
             style={{
               background: 'var(--panel)',
               border: '1px solid var(--line)',
@@ -105,7 +114,7 @@ export default function Level1({ lab }) {
         ))}
       </div>
 
-      <div style={{ marginTop: 44, border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 12, padding: 24 }}>
+      <div id="quiz" style={{ marginTop: 44, border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 12, padding: 24 }}>
         <div
           style={{
             display: 'flex',

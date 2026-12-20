@@ -1,6 +1,6 @@
 export default function RoiCalculator({ lab }) {
   return (
-    <div style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
+    <div id="roi" style={{ border: '1px solid var(--line)', background: 'var(--panel)', borderRadius: 14, padding: 22 }}>
       <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: 'var(--dim)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
         Задание 2.2
       </div>
@@ -25,14 +25,14 @@ export default function RoiCalculator({ lab }) {
 
       <div style={{ display: 'grid', gap: 12, marginBottom: 18 }}>
         {lab.roiFields.map((f, i) => (
-          <label key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 130px', alignItems: 'center', gap: 14, fontSize: 14, color: 'var(--ink-2)' }}>
+          <label key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) min(44%, 130px)', alignItems: 'center', gap: 14, fontSize: 14, color: 'var(--ink-2)' }}>
             <span>{f.label}</span>
             <input
               type="number"
               value={f.value}
               onChange={(e) => f.set(e.target.value)}
               style={{
-                width: 130,
+                width: '100%',
                 background: 'var(--field)',
                 border: '1px solid var(--line-2)',
                 borderRadius: 6,
